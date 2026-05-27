@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уровень 4: Загадка времени</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif; background: linear-gradient(135px, #1e293b 0%, #0f172a 100%);
+            color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px;
+        }
+        .container {
+            background-color: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); max-width: 650px; width: 100%;
+        }
+        h1 { color: #3498db; text-align: center; margin-top: 0; font-size: 28px; }
+        .instruction { font-style: italic; color: #94a3b8; margin-bottom: 30px; text-align: center; line-height: 1.6; font-size: 15px; }
+        .riddle {
+            font-size: 16px; background-color: rgba(15, 23, 42, 0.6); padding: 25px; border-radius: 12px;
+            border-left: 4px solid #3498db; margin-bottom: 30px; line-height: 1.7; color: #e2e8f0;
+        }
+        .input-group { display: flex; flex-direction: column; gap: 15px; }
+        input[type="text"] {
+            padding: 14px; background-color: rgba(15, 23, 42, 0.8); border: 2px solid #334155; border-radius: 8px;
+            font-size: 16px; color: #fff; outline: none; text-align: center; transition: all 0.3s ease;
+        }
+        input[type="text"]:focus { border-color: #3498db; box-shadow: 0 0 8px rgba(52, 152, 219, 0.4); }
+        button { padding: 14px; background-color: #3498db; color: #fff; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; transition: all 0.2s ease; }
+        button:hover { background-color: #2980b9; transform: translateY(-1px); }
+        .result-box { display: none; margin-top: 20px; padding: 25px; background: linear-gradient(135px, #22c55e 0%, #16a34a 100%); color: white; border-radius: 12px; text-align: center; }
+        .result-box a { color: #fef08a; font-weight: bold; text-decoration: underline; font-size: 18px; }
+        .error-message { display: none; color: #f87171; margin-top: 15px; text-align: center; font-weight: bold; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Уровень 4: Загадка времени</h1>
+    <p class="instruction">Проявите логическое мышление, ответив на следующий вопрос.</p>
+    <div class="riddle">
+        <strong>Задача:</strong> В 12 часов ночи в городе идет сильный проливной дождь. Может ли быть так, что ровно через 72 часа в этом же городе будет светить яркое солнце?
+        <br><br><span style="color: #3498db; font-size: 14px;">(Ответьте строго одним словом: ДА или НЕТ)</span>
+    </div>
+    <div class="input-group">
+        <input type="text" id="answerInput" placeholder="Ваш ответ">
+        <button onclick="checkAnswer()">Проверить ответ</button>
+    </div>
+    <div id="errorMessage" class="error-message">Неверно. Вспомните, сколько часов в одних сутках, и определите точное время через 72 часа.</div>
+    <div id="resultBox" class="result-box">
+        <h3>🎉 Логично! Конечно же нет, ведь снова наступит полночь.</h3>
+        <p>Ваш четвертый фрагмент пазла: <strong style="font-size: 20px;">НА</strong></p>
+        <p style="margin-top: 15px;"><a href="#" id="nextLevelLink">Перейти к Финальному Уровню</a></p>
+    </div>
+</div>
+<script>
+    function checkAnswer() {
+        const userAnswer = document.getElementById('answerInput').value.trim().toLowerCase();
+        const resultBox = document.getElementById('resultBox');
+        const errorMessage = document.getElementById('errorMessage');
+        if (userAnswer === 'нет') {
+            resultBox.style.display = 'block'; errorMessage.style.display = 'none';
+            const currentUrl = window.location.href;
+            document.getElementById('nextLevelLink').href = currentUrl.replace('level4.html', '') + 'level5.html';
+        } else { errorMessage.style.display = 'block'; resultBox.style.display = 'none'; }
+    }
+</script>
+</body>
+</html>
